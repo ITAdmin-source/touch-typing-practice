@@ -358,6 +358,10 @@ p { margin: 0; }
   min-height: 140px;
   user-select: none;
   cursor: text;
+  /* Allow text to wrap onto multiple lines instead of overflowing horizontally. */
+  white-space: normal;
+  word-break: normal;
+  overflow-wrap: anywhere;
 }
 /* English mode: lesson and game content flows LTR */
 html[lang="en"] .type-area,
@@ -403,6 +407,10 @@ html[lang="en"] .lesson-prompt {
   border-radius: var(--r-2xl);
   padding: var(--sp-5);
   box-shadow: var(--sh-md);
+  /* On narrow viewports the physical keyboard is wider than the screen;
+     let the user pan to see all keys instead of breaking the layout. */
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
 .finger-legend {
   display: flex; gap: var(--sp-2); justify-content: center;
@@ -421,16 +429,20 @@ html[lang="en"] .lesson-prompt {
 }
 
 .virtual-keyboard {
+  --kb-unit: 52px;
+  --kb-gap: 6px;
   display: flex; flex-direction: column;
   gap: 8px;
   align-items: center;
   direction: ltr; /* render left-to-right (keyboard is physical) */
 }
-.kb-row { display: flex; gap: 6px; justify-content: center; }
+.kb-row { display: flex; gap: var(--kb-gap); justify-content: center; }
 .kb-key {
   --kc: var(--c-finger-index);
+  --key-units: 1;
   position: relative;
-  width: 52px; height: 52px;
+  width: calc(var(--key-units) * var(--kb-unit) + (var(--key-units) - 1) * var(--kb-gap));
+  height: var(--kb-unit);
   display: grid; place-items: center;
   background: linear-gradient(180deg, #fff, #f1f5f9);
   border: 1px solid var(--c-line);
@@ -442,6 +454,7 @@ html[lang="en"] .lesson-prompt {
   color: var(--c-text);
   transition: transform var(--t-fast), box-shadow var(--t-fast), background var(--t-fast), border-color var(--t-fast);
   direction: rtl;
+  flex-shrink: 0;
 }
 .kb-key.is-wide { font-size: var(--fs-sm); color: var(--c-text-2); }
 .kb-key.is-space { font-size: var(--fs-xs); color: var(--c-text-2); }
@@ -748,15 +761,28 @@ html[lang="en"] .lesson-prompt {
   .lesson-meta { text-align: center; }
   .lesson-live-stats { justify-content: center; }
 }
+@media (max-width: 720px) {
+  /* Shrink keyboard so it still fits comfortably on tablets/phones. */
+  .virtual-keyboard { --kb-unit: 36px; --kb-gap: 4px; }
+  .kb-key { font-size: 14px; height: 42px; }
+  .kb-key.is-wide { font-size: 10px; }
+  .kb-key.is-space { font-size: 10px; }
+  .finger-legend { gap: 4px; }
+  .finger-chip { font-size: 10px; padding: 2px 8px; }
+}
 @media (max-width: 640px) {
   .header-inner { padding: var(--sp-3) var(--sp-4); }
   .app-main { padding: var(--sp-5) var(--sp-4) var(--sp-9); }
   .home-grid { grid-template-columns: 1fr; }
   .quick-stats { display: none; }
-  .kb-key { width: 32px; height: 38px; font-size: 14px; }
-  .kb-key.is-wide { width: 60px; font-size: 11px; }
-  .kb-key.is-space { width: 180px; }
+  .virtual-keyboard { --kb-unit: 28px; --kb-gap: 3px; }
+  .kb-key { font-size: 12px; height: 36px; border-radius: 6px; }
+  .keyboard-wrap { padding: var(--sp-3); }
   .nav-tab { padding: 6px 10px; font-size: var(--fs-sm); }
   .hero-title { font-size: 32px; }
   .overlay-stats { gap: var(--sp-2); }
+  .lesson-stage { padding: var(--sp-4); }
+  .lesson-live-stats { gap: var(--sp-2); }
+  .live-stat { min-width: 70px; padding: 6px 10px; }
+  .live-stat-val { font-size: var(--fs-md); }
 }

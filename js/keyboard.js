@@ -102,7 +102,7 @@
       var keysHtml = '';
       row.forEach(function (key, kIdx) {
         var label = lang === 'he' ? key.he : key.en;
-        var width = (key.w || 1) * 52 + (((key.w || 1) - 1) * 6);
+        var units = key.w || 1;
         var keyId = 'r' + rIdx + 'k' + kIdx;
         var classes = ['kb-key'];
         if (key.wide) classes.push('is-wide');
@@ -110,9 +110,10 @@
         if (key.home) classes.push('is-home');
         if (key.mark) classes.push('is-mark');
         var fingerCol = FINGER_COLOR[key.f] || 'var(--c-finger-thumb)';
+        // Width is calc-based so CSS can override --kb-unit at smaller viewports.
         keysHtml += '<div class="' + classes.join(' ') +
           '" data-key-id="' + keyId + '"' +
-          ' style="width:' + width + 'px; --kc:' + fingerCol + '"' +
+          ' style="--key-units:' + units + '; --kc:' + fingerCol + '"' +
           ' data-finger="' + key.f + '">' +
           escapeHtml(label) +
           (key.mark ? '<span class="key-bump" aria-hidden="true"></span>' : '') +

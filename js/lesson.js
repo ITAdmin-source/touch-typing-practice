@@ -70,7 +70,7 @@
       if (c === ' ') classes.push('ch-space');
       if (i === 0) classes.push('ch-current');
       else classes.push('ch-pending');
-      var display = c === ' ' ? ' ' : escapeHtml(c);
+      var display = c === ' ' ? ' ' : escapeHtml(c);
       html += '<span class="' + classes.join(' ') + '" data-i="' + i + '">' + display + '</span>';
     }
     this.typeAreaEl.innerHTML = html;
