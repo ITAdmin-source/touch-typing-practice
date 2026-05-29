@@ -1,0 +1,27 @@
+/* Achievement catalog */
+window.ACHIEVEMENTS = [
+  { id: 'first_steps',  icon: '🎯', title: 'צעדים ראשונים', desc: 'השלם את השיעור הראשון',
+    metric: 'lessonsCompleted', target: 1 },
+  { id: 'rookie',       icon: '⌨️', title: 'טירון',          desc: 'הגע ל-20 מילים בדקה',
+    metric: 'bestWpm', target: 20 },
+  { id: 'intermediate', icon: '🚀', title: 'בינוני',         desc: 'הגע ל-40 מילים בדקה',
+    metric: 'bestWpm', target: 40 },
+  { id: 'pro',          icon: '🔥', title: 'מקצוען',         desc: 'הגע ל-60 מילים בדקה',
+    metric: 'bestWpm', target: 60 },
+  { id: 'champion',     icon: '👑', title: 'אלוף',           desc: 'הגע ל-80 מילים בדקה',
+    metric: 'bestWpm', target: 80 },
+  { id: 'precise',      icon: '🎖️', title: 'מדויק',          desc: '100% דיוק בשיעור',
+    metric: 'perfectLessons', target: 1 },
+  { id: 'week_streak',  icon: '📅', title: 'שבוע מלא',       desc: '7 ימי תרגול ברצף',
+    metric: 'streakDays', target: 7 },
+  { id: 'master',       icon: '🏆', title: 'מאסטר',          desc: 'השלם את כל שיעורי עברית',
+    metric: 'lessonsCompleted', target: 30 },
+  { id: 'gamer',        icon: '🎮', title: 'שחקן',           desc: 'נצח במשחק הראשון',
+    metric: 'gamesWon', target: 1 },
+  { id: 'combo_king',   icon: '⚡', title: 'מלך הקומבו',     desc: '100 הקלדות נכונות ברצף',
+    metric: 'bestCombo', target: 100 },
+  { id: 'sprinter',     icon: '⏱️', title: 'ספרינטר',        desc: '50+ מילים במבחן מהירות',
+    metric: 'bestSpeedTest', target: 50 },
+  { id: 'graduate',     icon: '🎓', title: 'מסיים',          desc: 'תרגל מעל שעה בסך הכל',
+    metric: 'totalMinutes', target: 60 }
+];

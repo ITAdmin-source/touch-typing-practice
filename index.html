@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>הקלדה עיוורת — תרגול אישי</title>
+  <meta name="description" content="תוכנת תרגול הקלדה עיוורת בעברית ובאנגלית — שיעורים, משחקים, הישגים">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/styles.css">
+</head>
+<body>
+
+  <!-- =========================== APP SHELL =========================== -->
+  <div class="app-shell">
+
+    <!-- HEADER -->
+    <header class="app-header">
+      <div class="header-inner">
+        <div class="brand" role="button" data-nav="home" tabindex="0">
+          <span class="brand-mark" aria-hidden="true">⌨</span>
+          <span class="brand-title">הקלדה עיוורת</span>
+        </div>
+
+        <nav class="top-nav" aria-label="ניווט ראשי">
+          <button class="nav-tab" data-nav="home">בית</button>
+          <button class="nav-tab" data-nav="lessons">שיעורים</button>
+          <button class="nav-tab" data-nav="games">משחקים</button>
+          <button class="nav-tab" data-nav="achievements">הישגים</button>
+          <button class="nav-tab" data-nav="stats">סטטיסטיקה</button>
+        </nav>
+
+        <div class="header-right">
+          <div class="quick-stats" aria-label="סיכום מהיר">
+            <span class="quick-stat" title="WPM הכי טוב"><span class="qs-icon">⚡</span><span data-bind="bestWpm">0</span></span>
+            <span class="quick-stat" title="רצף ימים"><span class="qs-icon">🔥</span><span data-bind="streakDays">0</span></span>
+          </div>
+          <button class="lang-toggle" data-action="toggle-lang" aria-label="החלף שפה">
+            <span class="lang-current" data-bind="langLabel">עברית</span>
+            <span class="lang-arrow">↔</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN -->
+    <main class="app-main">
+
+      <!-- ============== SCREEN: HOME ============== -->
+      <section class="screen" data-screen="home">
+        <div class="hero">
+          <div class="hero-text">
+            <h1 class="hero-title">למד הקלדה עיוורת.<br><span class="grad-text">בכיף, בקצב שלך.</span></h1>
+            <p class="hero-sub">שיעורים מסודרים, משחקים, מעקב התקדמות והישגים. כל מה שצריך כדי להפוך להקלדן מהיר ומדויק.</p>
+            <div class="hero-actions">
+              <button class="btn btn-primary btn-lg" data-action="continue-learning">המשך ללמוד ←</button>
+              <button class="btn btn-ghost btn-lg" data-nav="games">בחר משחק</button>
+            </div>
+          </div>
+          <div class="hero-card glass">
+            <div class="hero-card-title">המצב שלך</div>
+            <div class="metric-grid">
+              <div class="metric"><div class="metric-val" data-bind="bestWpm">0</div><div class="metric-label">WPM שיא</div></div>
+              <div class="metric"><div class="metric-val" data-bind="bestAccuracy">0%</div><div class="metric-label">דיוק שיא</div></div>
+              <div class="metric"><div class="metric-val" data-bind="lessonsCompleted">0</div><div class="metric-label">שיעורים</div></div>
+              <div class="metric"><div class="metric-val" data-bind="achievementsCount">0</div><div class="metric-label">הישגים</div></div>
+            </div>
+            <div class="progress-rail">
+              <div class="progress-fill" data-bind-style="trackProgress"></div>
+            </div>
+            <div class="progress-caption"><span data-bind="trackProgressLabel">0 מתוך 0 שיעורים</span></div>
+          </div>
+        </div>
+
+        <div class="home-grid">
+          <article class="tile tile-primary" data-nav="lessons">
+            <div class="tile-icon">📚</div>
+            <h3>שיעורים</h3>
+            <p>מסלול מובנה, מהשורה הבסיסית עד קטעים שלמים.</p>
+            <span class="tile-cta">התחל ←</span>
+          </article>
+          <article class="tile tile-accent" data-nav="games">
+            <div class="tile-icon">🎮</div>
+            <h3>משחקים</h3>
+            <p>תרגול בכיף — מילים נופלות, מבחני זמן ועוד.</p>
+            <span class="tile-cta">שחק ←</span>
+          </article>
+          <article class="tile tile-success" data-nav="achievements">
+            <div class="tile-icon">🏆</div>
+            <h3>הישגים</h3>
+            <p>פתח badges לאורך הדרך. <span data-bind="achievementsCount">0</span> מתוך <span data-bind="achievementsTotal">12</span>.</p>
+            <span class="tile-cta">צפה ←</span>
+          </article>
+          <article class="tile tile-info" data-nav="stats">
+            <div class="tile-icon">📊</div>
+            <h3>סטטיסטיקה</h3>
+            <p>גרף התקדמות, סה"כ זמן, רצף ימים.</p>
+            <span class="tile-cta">צפה ←</span>
+          </article>
+        </div>
+      </section>
+
+      <!-- ============== SCREEN: LESSONS LIST ============== -->
+      <section class="screen" data-screen="lessons" hidden>
+        <div class="screen-header">
+          <h2>שיעורי הקלדה</h2>
+          <p class="screen-sub">לחץ על שיעור כדי להתחיל. כוכבים מסמנים את ההישגים שלך.</p>
+        </div>
+        <div class="lessons-grid" data-bind-list="lessonCards"></div>
+      </section>
+
+      <!-- ============== SCREEN: LESSON PLAYER ============== -->
+      <section class="screen screen-lesson" data-screen="lesson" hidden>
+        <div class="lesson-topbar">
+          <button class="btn btn-ghost btn-back" data-action="back-to-lessons">→ חזרה לשיעורים</button>
+          <div class="lesson-meta">
+            <span class="lesson-num" data-bind="currentLessonNum">1</span>
+            <h2 class="lesson-title" data-bind="currentLessonTitle">שיעור</h2>
+          </div>
+          <div class="lesson-live-stats">
+            <div class="live-stat"><div class="live-stat-val" data-bind="liveWpm">0</div><div class="live-stat-label">WPM</div></div>
+            <div class="live-stat"><div class="live-stat-val" data-bind="liveAccuracy">100%</div><div class="live-stat-label">דיוק</div></div>
+            <div class="live-stat"><div class="live-stat-val" data-bind="liveTime">0:00</div><div class="live-stat-label">זמן</div></div>
+          </div>
+        </div>
+
+        <div class="lesson-stage">
+          <div class="lesson-prompt" data-bind="lessonGoal"></div>
+          <div class="type-area" data-bind-html="typeArea" tabindex="0" role="textbox" aria-label="אזור הקלדה"></div>
+        </div>
+
+        <div class="keyboard-wrap">
+          <div class="finger-legend" aria-hidden="true">
+            <span class="finger-chip" style="--fc:var(--c-finger-pinky)">זרת</span>
+            <span class="finger-chip" style="--fc:var(--c-finger-ring)">קמיצה</span>
+            <span class="finger-chip" style="--fc:var(--c-finger-middle)">אמה</span>
+            <span class="finger-chip" style="--fc:var(--c-finger-index)">מורה</span>
+            <span class="finger-chip" style="--fc:var(--c-finger-thumb)">אגודל</span>
+          </div>
+          <div class="virtual-keyboard" data-bind-html="keyboard" aria-hidden="true"></div>
+        </div>
+
+        <div class="lesson-overlay" data-bind-attr="lessonComplete">
+          <div class="overlay-card">
+            <div class="overlay-icon">🎉</div>
+            <h3>סיימת את השיעור!</h3>
+            <div class="overlay-stats">
+              <div><span class="big" data-bind="finalWpm">0</span><span>WPM</span></div>
+              <div><span class="big" data-bind="finalAccuracy">0%</span><span>דיוק</span></div>
+              <div><span class="big" data-bind="finalStars">★★★</span><span>כוכבים</span></div>
+            </div>
+            <div class="overlay-actions">
+              <button class="btn btn-primary" data-action="lesson-next">השיעור הבא ←</button>
+              <button class="btn btn-ghost" data-action="lesson-retry">נסה שוב</button>
+              <button class="btn btn-ghost" data-action="back-to-lessons">לרשימת שיעורים</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============== SCREEN: GAMES LIST ============== -->
+      <section class="screen" data-screen="games" hidden>
+        <div class="screen-header">
+          <h2>משחקי הקלדה</h2>
+          <p class="screen-sub">תרגל את מה שלמדת בכיף. כל משחק מאתגר יכולת אחרת.</p>
+        </div>
+        <div class="games-grid">
+          <article class="game-card" data-game="cascade">
+            <div class="game-art game-art-cascade"><span>★ ★ ★</span></div>
+            <h3>מילים נופלות</h3>
+            <p>הקלד את המילים לפני שיגיעו לתחתית. 3 חיים, רמה עולה.</p>
+            <div class="game-meta"><span>שיא: <strong data-bind="hsCascade">0</strong></span></div>
+            <button class="btn btn-primary" data-action="game-start" data-game="cascade">שחק</button>
+          </article>
+          <article class="game-card" data-game="speed">
+            <div class="game-art game-art-speed">⚡</div>
+            <h3>מבחן מהירות 60 שניות</h3>
+            <p>כמה מילים אפשר להקליד בדקה? סטופר אחד, אתה והמקלדת.</p>
+            <div class="game-meta"><span>שיא: <strong data-bind="hsSpeed">0</strong> WPM</span></div>
+            <button class="btn btn-primary" data-action="game-start" data-game="speed">שחק</button>
+          </article>
+          <article class="game-card" data-game="accuracy">
+            <div class="game-art game-art-accuracy">🎯</div>
+            <h3>אתגר דיוק</h3>
+            <p>קטע ארוך. המטרה: 98%+ דיוק. שגיאה אחת — מתחילים מההתחלה.</p>
+            <div class="game-meta"><span>שיא: <strong data-bind="hsAccuracy">0%</strong></span></div>
+            <button class="btn btn-primary" data-action="game-start" data-game="accuracy">שחק</button>
+          </article>
+          <article class="game-card" data-game="combo">
+            <div class="game-art game-art-combo">🔥</div>
+            <h3>שומר הרצף</h3>
+            <p>רצף הקלדה נכון ארוך ככל האפשר. שגיאה אחת — הרצף מתאפס.</p>
+            <div class="game-meta"><span>שיא: <strong data-bind="hsCombo">0</strong></span></div>
+            <button class="btn btn-primary" data-action="game-start" data-game="combo">שחק</button>
+          </article>
+        </div>
+      </section>
+
+      <!-- ============== SCREEN: GAME PLAYER ============== -->
+      <section class="screen screen-game" data-screen="game" hidden>
+        <div class="lesson-topbar">
+          <button class="btn btn-ghost btn-back" data-action="back-to-games">→ חזרה למשחקים</button>
+          <div class="lesson-meta">
+            <h2 data-bind="currentGameTitle">משחק</h2>
+          </div>
+          <div class="lesson-live-stats" data-bind-html="gameLiveStats"></div>
+        </div>
+        <div class="game-stage" data-bind-html="gameStage"></div>
+        <div class="lesson-overlay" data-bind-attr="gameOver">
+          <div class="overlay-card">
+            <div class="overlay-icon">🏁</div>
+            <h3 data-bind="gameOverTitle">סיום</h3>
+            <div class="overlay-stats" data-bind-html="gameOverStats"></div>
+            <div class="overlay-actions">
+              <button class="btn btn-primary" data-action="game-retry">שחק שוב</button>
+              <button class="btn btn-ghost" data-action="back-to-games">לרשימת משחקים</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============== SCREEN: ACHIEVEMENTS ============== -->
+      <section class="screen" data-screen="achievements" hidden>
+        <div class="screen-header">
+          <h2>הישגים</h2>
+          <p class="screen-sub"><span data-bind="achievementsCount">0</span> מתוך <span data-bind="achievementsTotal">12</span> נפתחו.</p>
+        </div>
+        <div class="achievements-grid" data-bind-list="achievementCards"></div>
+      </section>
+
+      <!-- ============== SCREEN: STATS ============== -->
+      <section class="screen" data-screen="stats" hidden>
+        <div class="screen-header">
+          <h2>סטטיסטיקה</h2>
+          <p class="screen-sub">מבט-על על ההתקדמות שלך.</p>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-card stat-big">
+            <div class="stat-label">WPM שיא</div>
+            <div class="stat-val" data-bind="bestWpm">0</div>
+          </div>
+          <div class="stat-card stat-big">
+            <div class="stat-label">דיוק שיא</div>
+            <div class="stat-val" data-bind="bestAccuracy">0%</div>
+          </div>
+          <div class="stat-card stat-big">
+            <div class="stat-label">רצף ימים</div>
+            <div class="stat-val" data-bind="streakDays">0</div>
+          </div>
+          <div class="stat-card stat-big">
+            <div class="stat-label">שיעורים שהושלמו</div>
+            <div class="stat-val" data-bind="lessonsCompleted">0</div>
+          </div>
+          <div class="stat-card stat-big">
+            <div class="stat-label">סה"כ דקות תרגול</div>
+            <div class="stat-val" data-bind="totalMinutes">0</div>
+          </div>
+          <div class="stat-card stat-big">
+            <div class="stat-label">סה"כ תווים</div>
+            <div class="stat-val" data-bind="totalCharsTyped">0</div>
+          </div>
+        </div>
+
+        <div class="stat-chart-card">
+          <div class="stat-chart-title">WPM ב-10 ניסיונות אחרונים</div>
+          <svg class="wpm-chart" viewBox="0 0 600 200" preserveAspectRatio="none" data-bind-html="wpmChart"></svg>
+        </div>
+
+        <div class="danger-zone">
+          <button class="btn btn-danger-ghost" data-action="reset-progress">איפוס כל ההתקדמות</button>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- TOAST CONTAINER -->
+    <div class="toasts" data-bind-list="toasts" aria-live="polite"></div>
+
+  </div>
+
+  <!-- =========================== SCRIPTS =========================== -->
+  <script src="data/hebrew-lessons.js"></script>
+  <script src="data/english-lessons.js"></script>
+  <script src="data/achievements.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/stats.js"></script>
+  <script src="js/keyboard.js"></script>
+  <script src="js/lesson.js"></script>
+  <script src="js/games/cascade.js"></script>
+  <script src="js/games/speed.js"></script>
+  <script src="js/games/accuracy.js"></script>
+  <script src="js/games/combo.js"></script>
+  <script src="js/achievements.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
